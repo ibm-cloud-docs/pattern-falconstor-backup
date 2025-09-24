@@ -15,7 +15,7 @@ version: 1.0
 
 # use-case from 'code' column in
 # https://github.ibm.com/digital/taxonomy/blob/main/topics/topics_flat_list.csv
-use-case: Backup and restore
+#use-case: Backup and restore
 
 content-type: reference-architecture
 
