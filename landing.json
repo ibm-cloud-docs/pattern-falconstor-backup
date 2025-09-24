@@ -6,26 +6,26 @@
     "links": [
       {
         "title": "Overview",
-        "href": "/docs/overview?topic=overview-get-started-checklist"
+        "href": "/docs/pattern-falconstor-backup?topic=pattern-falconstor-backup-overview"
       },
       {
         "title": "Reference Architecture",
-        "href": "/docs/overview?topic=overview-get-started-checklist"
+        "href": "/docs/pattern-falconstor-backup?topic=pattern-falconstor-backup-falconstor-arch"
       },
       {
         "title": "Deployment Guide",
-        "href": "/docs/overview?topic=overview-get-started-checklist"
+        "href": "/docs/pattern-falconstor-backup?topic=pattern-falconstor-backup-deploying"
       },
       {
         "title": "Resources",
-        "href": "/docs/overview?topic=overview-get-started-checklist"
+        "href": "/docs/pattern-falconstor-backup?topic=pattern-falconstor-backup-references"
       }
     ]
   },
   "section_architectures": [
     {
       "title": "FalconStor StorSafe",
-      "href": "/docs/acme-test?topic=acme-test-reference-architecture",
+      "href": "/docs/pattern-falconstor-backup?topic=pattern-falconstor-backup-falconstor-arch",
       "deployable": false
     }
   ]
