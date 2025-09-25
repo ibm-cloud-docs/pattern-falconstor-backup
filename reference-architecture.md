@@ -30,7 +30,7 @@ content-type: reference-architecture
 
 
 
-# Connecting FalconStor StorSafe on IBM PowerVS to Existing IBM Cloud Account for Backup
+# Configuring FalconStor StorSafe on IBM Power Virtual Server
 {: #falconstor-arch}
 {: toc-content-type="reference-architecture"}
 {: toc-version="1.0"}
@@ -38,7 +38,7 @@ content-type: reference-architecture
 ## Architecture diagram
 {: #architecture-diagram}
 
-![Connecting FalconStor StorSafe on IBM PowerVS to Existing IBM Cloud Account for Backup.](images/falconstor-architecture.svg "Connecting FalconStor StorSafe on IBM PowerVS to Existing IBM Cloud Account for Backup"){: caption="Deployable architecture diagram for FalconStor Storsight on {{site.data.keyword.cloud_notm}}" caption-side="bottom"}
+![Configuring FalconStor StorSafe on IBM Power Virtual Server.](images/falconstor-architecture.svg "Configuring FalconStor Storsafe on IBM Power Virtual Server"){: caption="Deployable architecture diagram for FalconStor Storsight on {{site.data.keyword.cloud_notm}}" caption-side="bottom"}
 
 The architecture diagram illustrates a reference solution that includes FalconStor StorSafe and IBM PowerVS. The diagram shows connectivity to IBM Cloud through Direct Link and access to PowerVS via a VPC landing zone. Within the PowerVS workspace, an IBM i LPAR is provisioned alongside the FalconStor appliance. The appliance connects to local block storage for metadata and configuration repositories, and uses a Virtual Private Endpoint (VPE) to access IBM Cloud Object Storage for the deduplication repository. A StorSight server, deployed on a VPC virtual server instance, provides centralized administration for the VTL.
 
