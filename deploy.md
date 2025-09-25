@@ -41,4 +41,4 @@ After the PowerVS environment is in place, the FalconStor StorSafe Deployable Ar
 
 The StorSight administration server, deployed in the VPC landing zone, provides centralized management, monitoring, and reporting for the appliance. Together, these components deliver a complete hybrid backup design that connects on-premises environments, PowerVS workloads, FalconStor appliances, and IBM Cloud storage services.
 
-The deployable architecture can be deployed using the following link [FalconStor StorSafe PowerVS Deployable Architecture](/catalog/architecture/storsafe-pvs-da-921f7e70-d116-449c-8b3f-a6263b907c11-global)]
+The deployable architecture can be deployed using the following link [FalconStor StorSafe PowerVS Deployable Architecture](https://cloud.ibm.com/catalog/architecture/storsafe-pvs-da-921f7e70-d116-449c-8b3f-a6263b907c11-global)
