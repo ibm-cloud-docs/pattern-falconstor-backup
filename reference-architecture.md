@@ -5,7 +5,7 @@
 
 copyright:
   years: 2025
-lastupdated: "2025-09-24"
+lastupdated: "2025-09-25"
 
 keywords: # Not typically populated
 
@@ -30,7 +30,7 @@ content-type: reference-architecture
 
 
 
-# Connecting IBM MQ as a Service to on premises IBM MQ
+# Connecting FalconStor StorSafe on IBM PowerVS to Existing IBM Cloud Accounts for Backup
 {: #falconstor-arch}
 {: toc-content-type="reference-architecture"}
 {: toc-version="1.0"}

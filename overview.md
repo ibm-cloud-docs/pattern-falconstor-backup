@@ -2,7 +2,7 @@
 
 copyright:
   years: 2025
-lastupdated: "2025-09-24"
+lastupdated: "2025-09-25"
 
 
 subcollection: pattern-falconstor-backup
@@ -15,6 +15,6 @@ keywords:
 # Overview
 {: #overview}
 
-IBM MQ is an enterprise grade messaging middleware service that gives independent and potentially nonconcurrent applications secure messaging capabilities, such as point-to-point and publish/subscribe models.
+FalconStor® StorSafe for IBM PowerVS is an enterprise-grade storage virtualization and data preservation solution that enables IBM i workloads to securely protect and manage backup data in the cloud. It provides deduplication, compression, and immutable storage capabilities to optimize capacity while ensuring compliance and long-term data retention.
 
-{{site.data.keyword.mq_full}} provides a way to use IBM MQ as a managed offering that can be integrated with an existing on-premises MQ network. {{site.data.keyword.cloud_notm}} handles upgrades, patches, and many of the operational management tasks, so the focus is solely on its integration with applications.
+StorSafe on IBM PowerVS is available as a deployable architecture through the IBM Cloud Catalog, integrating seamlessly with IBM i backup environments such as BRMS. IBM Cloud manages the infrastructure hosting and connectivity, while FalconStor delivers the core data protection functions, reducing operational overhead and allowing enterprises to focus on workload resilience, business continuity, and efficient hybrid cloud integration.
