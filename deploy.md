@@ -30,7 +30,7 @@ To deploy a Direct Link on IBM clud to VPC, complete the steps in the [IBM Cloud
 ## Deploying the PowerVS with VPC landing zone deployable architecture
 {: #pvsvpcda}
 
-The next step is to deploy the PowerVS with VPC landing zone Deployable Architecture from the IBM Cloud catalog. This architecture describes how PowerVS resources, including IBM i LPARs, are deployed within a secure workspace and connected back to the enterprise network through the landing zone. It ensures that workloads are reachable through Direct Link or VPN, integrated with security controls, and connected to IBM Cloud services through private networking. To deploy a power virtual server with a VPC server, complete the following steps in the [Power Systems Virtual Server with VPC landing zone](docs/powervs-vpc?topic=powervs-vpc-automation-solution-overview) documentation. 
+The next step is to deploy the PowerVS with VPC landing zone Deployable Architecture from the IBM Cloud catalog. This architecture describes how PowerVS resources, including IBM i LPARs, are deployed within a secure workspace and connected back to the enterprise network through the landing zone. It ensures that workloads are reachable through Direct Link or VPN, integrated with security controls, and connected to IBM Cloud services through private networking. To deploy a power virtual server with a VPC server, complete the following steps in the [Power Systems Virtual Server with VPC landing zone](/docs/powervs-vpc?topic=powervs-vpc-automation-solution-overview) documentation. 
 
 The overview explains how the landing zone provides the foundational networking layer, including subnets, gateways, and routing, while the deployable architecture provisions the PowerVS workspace itself. Together, they ensure that IBM i or AIX LPARs running in PowerVS are accessible through Direct Link or VPN, benefit from network isolation, and can leverage private connectivity to services such as IBM Cloud Object Storage.
 
@@ -41,4 +41,4 @@ After the PowerVS environment is in place, the FalconStor StorSafe Deployable Ar
 
 The StorSight administration server, deployed in the VPC landing zone, provides centralized management, monitoring, and reporting for the appliance. Together, these components deliver a complete hybrid backup design that connects on-premises environments, PowerVS workloads, FalconStor appliances, and IBM Cloud storage services.
 
-The deployable architecture can be deployed using the following link [FalconStor StorSafe PowerVS Deployable Architecture](catalog/architecture/storsafe-pvs-da-921f7e70-d116-449c-8b3f-a6263b907c11-global)]
+The deployable architecture can be deployed using the following link [FalconStor StorSafe PowerVS Deployable Architecture](/catalog/architecture/storsafe-pvs-da-921f7e70-d116-449c-8b3f-a6263b907c11-global)]
