@@ -30,7 +30,7 @@ content-type: reference-architecture
 
 
 
-# Connecting FalconStor StorSafe on IBM PowerVS to Existing IBM Cloud Accounts for Backup
+# Connecting FalconStor StorSafe on IBM PowerVS to Existing IBM Cloud Account for Backup
 {: #falconstor-arch}
 {: toc-content-type="reference-architecture"}
 {: toc-version="1.0"}
@@ -38,35 +38,33 @@ content-type: reference-architecture
 ## Architecture diagram
 {: #architecture-diagram}
 
-![MQ on {{site.data.keyword.cloud_notm}} connected with on-premises MQ.](images/mq-architecture.svg "MQ on {{site.data.keyword.cloud_notm}} connected with on-premises MQ"){: caption="Deployable architecture diagram for MQ as a Service on {{site.data.keyword.cloud_notm}}" caption-side="bottom"}
+![Connecting FalconStor StorSafe on IBM PowerVS to Existing IBM Cloud Account for Backup.](images/falconstor-architecture.svg "Connecting FalconStor StorSafe on IBM PowerVS to Existing IBM Cloud Account for Backup"){: caption="Deployable architecture diagram for FalconStor Storsight on {{site.data.keyword.cloud_notm}}" caption-side="bottom"}
 
-The architecture diagram illustrates a reference solution that has {{site.data.keyword.mq_full}} and {{site.data.keyword.vpc_short}}. The diagram shows a connection to the enterprise network through the virtual private network (VPN) gateway service, but this is not included in the deployable architecture.
+The architecture diagram illustrates a reference solution that includes FalconStor StorSafe and IBM PowerVS. The diagram shows connectivity to IBM Cloud through Direct Link and access to PowerVS via a VPC landing zone. Within the PowerVS workspace, an IBM i LPAR is provisioned alongside the FalconStor appliance. The appliance connects to local block storage for metadata and configuration repositories, and uses a Virtual Private Endpoint (VPE) to access IBM Cloud Object Storage for the deduplication repository. A StorSight server, deployed on a VPC virtual server instance, provides centralized administration for the VTL.
 
-### A multizone region
-{: #mzr}
+### The landing zone VPC
+{: #tlzvpc}
 
-Virtual private cloud (VPC) environment
+In IBM Cloud, the VPC landing zone provides the secure network foundation for accessing PowerVS resources. It establishes a Virtual Private Cloud environment that connects the enterprise network, typically through Direct Link, to PowerVS workspaces. This environment isolates traffic, enforces segmentation, and provides a standardized entry point for connectivity into PowerVS.
 
-Transit VPC: This VPC hosts the {{site.data.keyword.vpe_short}} that is put in front of the {{site.data.keyword.mq_full}}. It might also host (into two separate subnets) a VPN gateway if the enterprise network will be connected through a VPN IPsec tunnel.
+Within this pattern, the landing zone is more than just a transit layer — it also hosts key supporting services. A next-generation firewall (NGFW) is deployed in the landing zone to provide deep packet inspection, intrusion prevention, and secure routing between the enterprise network, PowerVS workloads, and IBM Cloud services. This ensures that all traffic into and out of PowerVS is filtered and protected.
 
-It also hosts the {{site.data.keyword.pp_short}} (and its related {{site.data.keyword.ppnlb_full}} and {{site.data.keyword.alb_full}}) that allow outbound connectivity to an on-premises queue manager.
-Another Virtual Private Endpoint Gateway is deployed and it is the front end for the {{site.data.keyword.secrets-manager_full_notm}} instance deployed into the {{site.data.keyword.cloud_notm}}, since the on-premises application needs to consume certificates or API keys hosted here.
+The landing zone also hosts the FalconStor StorSight administration server on a VPC virtual server instance (VSI). StorSight acts as the management and monitoring control plane for the FalconStor VTL, centralizing appliance administration, configuration, and reporting. By running in the landing zone, StorSight has secure, low-latency access to both the FalconStor appliance in PowerVS and external integration points.
+
+Finally, the landing zone provides access to Virtual Private Endpoints (VPEs), which the FalconStor appliance uses to securely connect to IBM Cloud Object Storage. This ensures that deduplicated backup data is transmitted entirely within IBM’s private network rather than traversing the public internet. Together, these components make the landing zone the central integration hub that links enterprise systems, PowerVS workloads, FalconStor management, and IBM Cloud storage services into a unified, secure backup architecture.
 
 The solution component details include:
 
-An instance of {{site.data.keyword.mq_full}} (in Reserved Capacity plan). MQ managers will be deployed into this instance.
-{{site.data.keyword.logs_full_notm}}, as the {{site.data.keyword.mq_full}} generates platform logs and activity tracking events that can be used to investigate abnormal activity and critical actions and to comply with regulatory audit requirements. {{site.data.keyword.logs_full_notm}} can be used to visualize and create alerts on platform logs and activity tracking events.
+The solution component details include an instance of the FalconStor StorSafe VTL appliance deployed in the IBM PowerVS workspace. This appliance provides the virtual tape library environment and attaches to local block storage that functions as the metadata and configuration repositories. Backup data is stored in {{site.data.keyword.cos_full_notm}}, which acts as the deduplication repository. The FalconStor appliance connects to this storage through a Virtual Private Endpoint (VPE), ensuring secure and private network access.
 
-{{site.data.keyword.mon_full_notm}}, as the {{site.data.keyword.mq_full}} generate metrics from queue managers (for example, commit count) that are displayed in your {{site.data.keyword.mon_full_notm}} instances.
+{{site.data.keyword.keymanagementservicelong_notm}} is used to enable Bring Your Own Key (BYOK) encryption of data at rest within {{site.data.keyword.cos_full_notm}}. The StorSight administration server is deployed on a VPC VSI instance in the landing zone and serves as the centralized control plane for FalconStor, providing management, monitoring, and reporting capabilities. A Next Generation Firewall (NGFW) is also hosted in the landing zone to provide secure routing, intrusion prevention, and policy enforcement between the enterprise network, PowerVS resources, and IBM Cloud services.
 
-{{site.data.keyword.cos_full_notm}}, to store the logs and audit.
-{{site.data.keyword.keymanagementservicelong_notm}}, used for Bring Your Own Key to encrypt data at rest into the {{site.data.keyword.cos_full_notm}}.
-{{site.data.keyword.secrets-manager_full_notm}} is an optional component in the deployable architecture, and it is used by the MQ manager to eventually host certificates and API keys to be consumed by the client applications.
+To extend operational visibility, {{site.data.keyword.logs_full_notm}} can be integrated to collect platform logs and activity events generated by FalconStor components, and {{site.data.keyword.mon_full_notm}} can be used to capture and visualize performance metrics such as deduplication ratios and repository utilization. These integrations are optional and require configuration to forward FalconStor logs and metrics into IBM Cloud monitoring services. Similarly, {{site.data.keyword.secrets-manager_full_notm}} is an optional component in the deployable architecture, which can be used by the FalconStor appliance or supporting services to securely store certificates, API keys, or credentials for integration with enterprise systems.
 
 ## Design concepts
 {: #design-concepts}
 
-![In scope cloud capabilities.](images/mqaas-heatmap.svg "Cloud capabilities in scope for reference architecture"){: caption="Cloud capabilities included in reference architecture" caption-side="bottom"}
+![In scope cloud capabilities.](images/falconstor-heatmap.svg "Cloud capabilities in scope for reference architecture"){: caption="Cloud capabilities included in reference architecture" caption-side="bottom"}
 
 ## Requirements
 {: #requirements}
@@ -75,12 +73,12 @@ The following table outlines the requirements that are addressed in this archite
 
 | Aspect | Requirements |
 | -------------- | -------------- |
-| Application platform | The solution must be fully managed from end to end. |
-| Storage            | Provide storage that meets the MQ performance requirements. |
-| Networking         | Deploy workloads in isolated environment and enforce information flow policies. \n Provide secure, encrypted connectivity to the cloud’s private network for management purposes. \n Support failover of application to an alternative site when planned or unplanned outages occur. |
+| Compute | Provide CPU and RAM to support backup components. |
+| Storage            | Provide storage to support customer retention schedules. |
+| Networking         | Provide enterprise to cloud network connectivity. \n Provide secure, encrypted connectivity to the cloud’s private network for management purposes.  |
 | Security           | Encrypt all application data in transit and at rest to protect it from unauthorized disclosure. \n Encrypt all security data (operational and audit logs) to protect from unauthorized disclosure. |
-| Resiliency         | Support application availability targets and business continuity policies. \n Help ensure availability of the application when planned and unplanned outages occur. \n Provide highly available compute, storage, network, and other cloud services to handle application load and performance requirements. |
-| Service management | Monitor system and application health metrics and logs to detect issues that might impact the availability of the application. \n Generate alerts/notifications about issues that might impact the availability of applications to trigger appropriate responses to minimize downtime. \n Monitor audit logs to track changes and detect potential security problems. |
+| Resiliency         | Provide backups for data retention for IBM i workloads.  |
+| Service management | Monitor the usage and performance of the backups |
 {: caption="Requirements" caption-side="bottom"}
 
 ## Components
@@ -90,16 +88,17 @@ The following table outlines the products or services that are used in the archi
 
 | Aspects | Architecture components | How the component is used |
 | -------------- | -------------- | -------------- |
-| Storage | Cloud Object Storage | Logs for short and long-term retention (application, operational, and audit logs) |
-| Networking | Virtual Private Gateway & Virtual Private Endpoint (VPE) | Virtual Private Endpoint to allow connectivity from the on-premises network through Transit Gateway |
-|  | Private Path Service | To allow outbound connectivity to a queue manager on premises |
-|  | Application Load Balancer | To allow outbound connectivity to a queue manager on premises |
-|  | Cloud native connectivity | Secure connection to Cloud Services ({{site.data.keyword.logs_full_notm}} and {{site.data.keyword.mon_full_notm}}, {{site.data.keyword.secrets-manager_short}}, and KMS, Cloud Object Storage) |
-| Security | IAM | Access control is managed by the Identity and Access Management service |
+| Compute | PowerVS LPARs | FalconStor backup workload virtual servers, Production workload virtual servers
+|  | VPC VSI | Compute for Next Generation Firewall and managment tools, Falconstor Storsight admin server 
+| Storage | Cloud Object Storage | Logs for short and long-term retention (application, operational, and audit logs), Falconstor deduplication respository |
+|  | Flashsystem Storage | Production data, Falconstor configuration repository
+| Networking | IBM Cloud Direct Link | Enterprise to cloud network connectivity |
+|  | Transit Gateway (TGW) | Connectivity between PowerVS and VPCs |
+|  | Service Endpoints | Private network access to cloud services such IBM Cloud Logs, Cloud Object Storage. |
+|  | DMS Services | Private DNS resolution |
+| Security | Next-Generation Firewall (NGFW) | Provide IDS/IPS and edge firewall capabilities |
+|  | IAM | Access control is managed by the Identity and Access Management service |
 |  | Virtual Private Clouds (VPCs), Subnets, Security Groups, ACLs | Core Network Protection for web, app, and database tiers |
-|  | Key protect or HPCS | Hardware security module (HSM) and Key Management Service |
-|  | Secrets Manager | Certificate and Secrets Management |
 | Service management | {{site.data.keyword.mon_full_notm}} | Platform monitoring |
 |  | {{site.data.keyword.logs_full_notm}} | Apps and operational logs, Audit Logs |
-|  | {{site.data.keyword.en_full_notm}} | Critical events in the {{site.data.keyword.cloud_notm}} account |
 {: caption="Components" caption-side="bottom"}

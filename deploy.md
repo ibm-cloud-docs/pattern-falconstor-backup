@@ -2,7 +2,7 @@
 
 copyright:
   years: 2025
-lastupdated: "2025-09-24"
+lastupdated: "2025-09-25"
 
 keywords:
 
@@ -13,44 +13,32 @@ subcollection: pattern-falconstor-backup
 {{site.data.keyword.attribute-definition-list}}
 
 
-# Deploying Private Path Service and MQ as a Service
+# Deploying FalconStor on PowerVS
 {: #deploying}
 
-The IBM MQ service and the other components can be partially deployed by using deployment architectures that are present in the {{site.data.keyword.cloud}} Community registry.
+This section describes how to deploy FalconStor StorSafe (VTL) in an IBM Cloud PowerVS environment as a reference pattern. It brings together connectivity, deployable architectures, and workload components to form a secure and scalable backup solution.
 {: shortdesc}
 
 
-## On-premises environment and connectivity to {{site.data.keyword.cloud_notm}}
+## On-premises environment and connectivity to IBM Cloud with VPC landing zone
 {: #connectivity}
 
 
-The components, such as the on-premises IBM MQ queue manager and the virtual private network (VPN) gateway for the VPN IPsec tunnel will be provided by the customer.
-Deploy a transit virtual private cloud (VPC) and the network components to allow connectivity from and to the on-premises network.
-To deploy a VPN gateway on VPC, complete the steps in the [About site-to-site VPN gateways](/docs/vpc?topic=vpc-using-vpn) documentation.
+The deployment begins in the enterprise data center, where connectivity to IBM Cloud is established using IBM Cloud Direct Link or VPN. Traffic enters through a VPC landing zone, which provides the network foundation for PowerVS. The landing zone enforces segmentation and security by using subnets, gateways, routing rules, and security controls. It also hosts supporting services such as a Next-Generation Firewall (NGFW) for traffic inspection, the StorSight admin server for FalconStor management, and access to Virtual Private Endpoints (VPEs) for private connectivity to IBM Cloud services like Object Storage.
+To deploy a Direct Link on IBM clud to VPC, complete the steps in the [IBM Cloud Direct Link - Interconnectivity](/docs/vpc?topic=vpc-interconnectivity) documentation.
 
-The configuration to create the VPN IPsec tunnel to on-premises depends on the type of VPN gateway. For more information, see [Connecting to your on-premises network](/docs/vpc?topic=vpc-vpn-onprem-example).
+## Deploying the PowerVS with VPC landing zone deployable architecture
+{: #pvsvpcda}
 
-## Deploy the Private Path service
-{: #ppnlb}
+The next step is to deploy the PowerVS with VPC landing zone Deployable Architecture from the IBM Cloud catalog. This architecture describes how PowerVS resources, including IBM i LPARs, are deployed within a secure workspace and connected back to the enterprise network through the landing zone. It ensures that workloads are reachable through Direct Link or VPN, integrated with security controls, and connected to IBM Cloud services through private networking. To deploy a power virtual server with a VPC server, complete the following steps in the [Power Systems Virtual Server with VPC landing zone](docs/powervs-vpc?topic=powervs-vpc-automation-solution-overview) documentation. 
 
-The deployable architecture [Cloud automation for VPC Private Path](/docs/vpc?topic=vpc-using-vpn) is used to provision and configure a VPC Private Path service. A VPC and one subnet together with a {{site.data.keyword.ppnlb_full}} plus the {{site.data.keyword.pp_short}} are deployed.
-To complete the deployment, an {{site.data.keyword.alb_full}}, that routes the traffic to the IBM MQ queue manager on-prem, needs to be manually deployed. The following steps are required:
+The overview explains how the landing zone provides the foundational networking layer, including subnets, gateways, and routing, while the deployable architecture provisions the PowerVS workspace itself. Together, they ensure that IBM i or AIX LPARs running in PowerVS are accessible through Direct Link or VPN, benefit from network isolation, and can leverage private connectivity to services such as IBM Cloud Object Storage.
 
-* Create a back-end pool for the {{site.data.keyword.ppnlb_full}} that set the {{site.data.keyword.alb_full}} as its member.
-* Create a back-end pool for the {{site.data.keyword.alb_full}} that contains the on-premises IBM MQ queue manager as member.
+## Deploying the FalconStor Deployable Architecture in the workspace
+{: #pvsfsda}
 
-## Deploy the IBM MQ service on {{site.data.keyword.cloud_notm}}
-{: #mqaas}
+After the PowerVS environment is in place, the FalconStor StorSafe Deployable Architecture is provisioned in the same workspace. This deployable architecture deploys the FalconStor VTL appliance and attaches local block storage that serves as the metadata and configuration repositories. Deduplicated backup data is stored in IBM Cloud Object Storage, accessed through a VPE, ensuring secure and private transfer of backup data.
 
-The deployable architecture [Cloud automation for MQ on Cloud](/docs/vpc?topic=vpc-vpn-onprem-example) supports deploying an instance of {{site.data.keyword.mq_full}} together with the observability cloud services and also some optional security services.
+The StorSight administration server, deployed in the VPC landing zone, provides centralized management, monitoring, and reporting for the appliance. Together, these components deliver a complete hybrid backup design that connects on-premises environments, PowerVS workloads, FalconStor appliances, and IBM Cloud storage services.
 
-The required components are:
-* {{site.data.keyword.mq_full}}
-* {{site.data.keyword.mon_full_notm}}
-* {{site.data.keyword.logs_full_notm}}
-* {{site.data.keyword.cos_full_notm}}
-
-The optional components include:
-* {{site.data.keyword.secrets-manager_full_notm}}
-* {{site.data.keyword.en_full_notm}}
-* {{site.data.keyword.keymanagementservicelong_notm}}
+The deployable architecture can be deployed using the following link [FalconStor StorSafe PowerVS Deployable Architecture](catalog/architecture/storsafe-pvs-da-921f7e70-d116-449c-8b3f-a6263b907c11-global)]
