@@ -1,0 +1,36 @@
+#  Name your file `toc.yaml`
+#  Make sure you include all nav file coding requirements, as defined in https://test.cloud.ibm.com/docs-internal/writing?topic=writing-code-nav
+#  Anything with a fully qualified URL with `http` or `https` will get an external link icon added to the nav entry
+---
+toc:
+  properties:
+    subcollection: pattern-falconstor-backup
+    href: /docs/pattern-falconstor-backup
+    path: pattern-falconstor-backup
+    audience: solution
+    category: solution_docs
+    content-type: deployment
+    deployable: false # Set to true if this is a deployment guide that's associated with a deployable architecture in the catalog
+    description: Deploying backup and restore services with FalconStor StorSafe
+    label: Deploying backup and restore services with FalconStor StorSafe
+  entries:
+  - navgroup:
+      id: overview
+      topics:
+      - overview.md
+  - navgroup:
+      id: architecture
+      topics:
+      - reference-architecture.md
+  - navgroup:
+      id: deploy
+      topics:
+      - deploy.md
+  - navgroup:
+      id: tutorial
+      topics:
+      - tutorial.md
+  - navgroup:
+      id: reference
+      topics:
+      - references.md
