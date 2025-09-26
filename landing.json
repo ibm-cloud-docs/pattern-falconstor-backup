@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "title": "Deploying backup and restore services with FalconStor StorSafe",
+  "title": "Backing up data with FalconStor StorSafe",
   "introduction": "Deploying backup and restore services with FalconStor StorSafe.",
   "section_topics": {
     "links": [
